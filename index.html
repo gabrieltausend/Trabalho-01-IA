@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IA Rotas</title>
+</head>
+<body>
+
+<h1>Rotas entre Capitais</h1>
+
+<label>Origem:</label>
+<input id="origem" value="Curitiba">
+
+<label>Destino:</label>
+<input id="destino" value="Belo Horizonte">
+
+<br><br>
+
+<button onclick="aStar()">Calcular A*</button>
+
+<pre id="saida"></pre>
+
+<script>
+const API = "http://127.0.0.1:5000";
+
+function aStar() {
+    const origem = document.getElementById("origem").value;
+    const destino = document.getElementById("destino").value;
+
+    fetch(API + "/a-star", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            inicio: origem,
+            destino: destino
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("saida").textContent =
+            JSON.stringify(data, null, 2);
+    })
+    .catch(error => {
+        document.getElementById("saida").textContent =
+            "Erro: " + error;
+        console.error(error);
+    });
+}
+</script>
+
+</body>
+</html>
